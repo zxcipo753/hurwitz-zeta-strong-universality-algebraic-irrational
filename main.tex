@@ -1,0 +1,1597 @@
+\documentclass[11pt,twoside,a4paper]{article}
+\usepackage[width=428pt,height=666pt,centering,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Strong universality of the Hurwitz zeta function for every algebraic irrational parameter},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Strong universality and joint approximation on residue classes, version 1.0.0},
+  pdfkeywords={Hurwitz zeta function, universality, algebraic irrational, Lerch zeta function}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Qian Peng and Peiwei Wu}
+\fancyhead[CO]{\small\scshape Strong universality of the Hurwitz zeta function}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{Y}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lem}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{example}{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dA}{\,\mathrm dA}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\meas}{meas}
+\DeclareMathOperator{\covol}{covol}
+
+\title{Strong universality of the Hurwitz zeta function\\
+       for every algebraic irrational parameter}
+\author{Qian Peng\thanks{Corresponding author\quad Qian Peng, \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}
+        \qquad Peiwei Wu}
+\date{December 28, 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\LARGE\bfseries \@title\par}
+  \vspace{1.15em}
+  {\large \@author\par}
+  \vspace{.55em}
+  {\small \@date\quad\textperiodcentered\quad Version 1.0.0\par}
+  \end{center}\vspace{.4em}}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed algebraic irrational \(0<\alpha<1\), vertical translates of
+\(\zeta(s,\alpha)\) approximate arbitrary holomorphic targets, including
+targets with zeros, on compact subsets of the full strip \(1/2<\Re s<1\)
+with connected complement. The approximating shifts have positive lower
+density. We prove a joint version for residue classes with one common
+Lerch twist. The proof uses large divisors of polynomial values to rotate
+phases while preserving all multiplicative relations. A first moment
+estimate, uniform under successive choices of the rotations, allows us
+to correct finitely many blocks and then pass to ordinary vertical shifts.
+
+\smallskip
+\noindent\emph{Keywords.} Hurwitz zeta function, strong universality,
+algebraic irrational parameters, Lerch twists, polynomial values.
+\end{abstract}
+
+\section{The universality theorem}\label{sec:intro}
+
+Let \(D=\{s\in\C:1/2<\Re s<1\}\), and let \(A(K)\) consist of the
+continuous complex functions on \(K\) that are holomorphic in its interior.
+Write \(e(x)=\exp(2\pi i x)\) and \(u_n=n+\alpha\). For \(\Re s>1\) the
+Hurwitz zeta function is \(\zeta(s,\alpha)=\sum_{n\ge0}u_n^{-s}\).
+For an integer \(Q\ge1\) and a real number \(\lambda\), put
+\begin{equation}\label{eq:series}
+ Z_r(s)=\sum_{\substack{n\ge0\\n\equiv r\pmod Q}}
+              e(n\lambda)u_n^{-s},\qquad 0\le r<Q .
+\end{equation}
+We use the real logarithm of \(u_n\). Section~\ref{sec:ordinary} gives the
+continuations used below. All shifts are measured by Lebesgue measure.
+
+\begin{mainthm}\label{thm:Y}
+Fix a real algebraic irrational \(0<\alpha<1\). Let \(K\subset D\) be
+compact with connected complement in \(\C\). For every \(F\in A(K)\)
+and every \(\eps>0\),
+\begin{equation}\label{eq:scalar}
+ \liminf_{T\to\infty}\frac1T\meas\left\{\tau\in[0,T]:
+ \sup_{s\in K}\abs{\zeta(s+i\tau,\alpha)-F(s)}<\eps\right\}>0 .
+\end{equation}
+More generally, for every fixed \(Q\ge1\), \(\lambda\in\R\) and
+\(F_0,\ldots,F_{Q-1}\in A(K)\),
+\begin{equation}\label{eq:joint}
+ \liminf_{T\to\infty}\frac1T\meas\left\{\tau\in[0,T]:
+ \max_{0\le r<Q}\sup_{s\in K}\abs{Z_r(s+i\tau)-F_r(s)}<\eps\right\}>0 .
+\end{equation}
+\end{mainthm}
+
+The choice \(Q=1,\lambda=0\) in \eqref{eq:joint} gives \eqref{eq:scalar}.
+This is the formulation of Gonek's conjecture in Mine~\cite[\S1]{Mine}.
+The parameter stays fixed throughout the approximation. In particular it
+can be prescribed before \(K\), the target and the tolerance are given.
+For comparison, the exceptional set in \cite[Theorem~1.4]{Mine} depends
+on the approximation data.
+
+\subsection*{Twists and simple values}
+The same shift works for all \(Q\) targets in \eqref{eq:joint}. If
+\(\Phi_\beta(s)=\sum_{n\ge0}e(n\beta)u_n^{-s}\) initially for \(\Re s>1\),
+then
+\[
+  \Phi_{\lambda+k/Q}(s)=\sum_{r=0}^{Q-1} e(rk/Q) Z_r(s)
+       \qquad (0\le k<Q).
+\]
+The inverse finite Fourier transform on the targets and a change of
+tolerance by a factor \(Q\) give joint universality for these \(Q\) twists.
+
+\begin{cor}\label{cor:values}
+Fix \(1/2<a_1<a_2<1\) and \(w\in\C\). The number of distinct simple
+solutions of \(\zeta(s,\alpha)=w\) with \(a_1<\Re s<a_2\) and
+\(0<\Im s<T\) is \(\gg_{\alpha,a_1,a_2,w} T\). This includes simple
+zeros. The assertion holds also for \(\Phi_\lambda\) with any fixed
+real \(\lambda\), with the constant allowed to depend on \(\lambda\).
+\end{cor}
+
+\begin{proof}
+Choose \(s_0\in(a_1,a_2)\) real and \(h>0\) so that the closed disk of
+radius \(h\) about \(s_0\) lies in the substrip. Apply the theorem with
+\(Q=1\) to \(w+s-s_0\) on the disk with error \(<h/2\).
+Rouch\'e's theorem gives exactly one solution, counted with multiplicity,
+in the translated disk. Restricting the shifts to \([h,T-h]\) costs at
+most \(2h\) in measure. Each solution at height \(y\) accounts for shifts
+only in \((y-h,y+h)\). The measure remaining is \(\gg T\), proving the
+claim.
+\end{proof}
+
+\subsection*{Why dependence matters}
+
+A vertical shift gives the phase \(u_n^{-i\tau}\) at \(n\). For
+\(\alpha=(\sqrt5-1)/2\), the identity \(\alpha^2=1-\alpha\) gives
+\[
+ u_{4318}u_4=u_{213}u_5u_{16}=17273+4321\alpha .
+\]
+Thus the phase ratio at \(4318\) and \(213\) is already determined by
+three much earlier phases. Prescribing a bias at those three indices can
+affect the mean square far out in the series. The problem is to control
+the cumulative effect of such relations while retaining enough freedom
+to approximate near the line \(\Re s=1\).
+
+Cassels~\cite{Cassels} used prime ideal divisors to separate terms of
+the Hurwitz series. We retain a whole divisor at each selected index
+to control the later terms that meet all its congruences.
+
+Section~\ref{sec:ordinary} reduces the problem to a probability lower
+bound uniform in the length of the Dirichlet polynomial. We obtain
+this bound in three steps.
+
+\begin{enumerate}
+\item Sections~\ref{sec:large} and~\ref{sec:selection} give indices
+\(g\in(M,2M]\) with a divisor \(D_g>g^{1+\eta}\) built from primes
+above \(4M\). Lifted roots let us rotate a phase at \(g\) without
+changing any other term in its block.
+\item Section~\ref{sec:adaptive} estimates the effect on later blocks.
+Simultaneous congruences control some terms. For the others we order
+the exponent vectors and use conditional orthogonality.
+\item Sections~\ref{sec:density}--\ref{sec:transfer} approximate the
+target by small prescribed means and cancel logarithmic moments in
+each block. We decrease the density of selected indices until later
+blocks have summable expected error. This fixes the last modified
+block before the final polynomial length is chosen.
+\end{enumerate}
+
+\section{Ordinary phases and vertical shifts}\label{sec:ordinary}
+
+For now let \(K\) be a closed rectangle in \(D\), and \(P=(P_r)_{r<Q}\)
+a vector of complex polynomials. Take a bounded open rectangle \(U\)
+with \(K\subset U\), \(\ol U\subset D\), and put
+\[
+ \sigma_0=\min_{\ol U}\Re s,\qquad \sigma_1=\max_{\ol U}\Re s .
+\]
+Let \(\HH\) be the closure of the polynomials in \(L^2(U,\mathrm dA)\)
+for planar area measure. In particular \(u_n^{-s}\in\HH\) by Taylor
+expansion. Write \(\norm{F}\) for the direct sum norm on \(\HH^Q\),
+\(\norm{F}_K=\max_r\sup_{s\in K}|F_r(s)|\), and \(\mathbf e_r\) for
+the \(r\)-th coordinate vector, numbering from zero. Put
+\[
+ w_n(s)=e(n\lambda)u_n^{-s}\mathbf e_{n\bmod Q},\qquad
+ Y_L(X)=\sum_{n=0}^L X_n w_n .
+\]
+For any function \(F\) holomorphic on \(U\) and any fixed
+\(0<r_0<\operatorname{dist}(K,\C\setminus U)\), the disk mean value
+inequality gives
+\begin{equation}\label{eq:disk}
+ \sup_K |F|\le \frac{1}{\pi r_0^2}\int_U |F|\dA
+ \le \frac{|U|^{1/2}}{\pi r_0^2}\norm{F}_{L^2(U)} .
+\end{equation}
+
+\subsection{A finite torus}
+For \(0\le n\le L\), express \(\log u_n\) in a rational basis of their
+span over \(\Q\). Divide the basis elements by a common denominator to
+obtain rationally independent \(\beta_1,\ldots,\beta_b\) with
+\(\log u_n=\sum_{a=1}^b m_{na}\beta_a\), \(m_{na}\in\Z\).
+For independent uniform \(\xi_a\) on the unit circle \(\T\), put
+\(X_n=\prod_a \xi_a^{m_{na}}\). Call this the \emph{ordinary law}.
+For any integers \(h_n\),
+\begin{equation}\label{eq:characters}
+ \E\prod_{n=0}^L X_n^{h_n}
+ =\one_{\{\prod_n u_n^{h_n}=1\}},\qquad
+ \E X_m\ol{X_n}=\one_{\{m=n\}}.
+\end{equation}
+In particular the ordinary law projects to the corresponding law on
+every shorter prefix. If \(X(\tau)=(u_n^{-i\tau})_{0\le n\le L}\), then
+for any continuous \(\Psi\) on \(\T^{L+1}\),
+\begin{equation}\label{eq:equid}
+ \lim_{T\to\infty}\frac1T\int_T^{2T}\Psi(X(\tau))\dd\tau
+   =\E\Psi(X).
+\end{equation}
+Direct integration proves this for each Laurent monomial. Finite linear
+combinations are uniformly dense by the Stone--Weierstrass theorem.
+
+\subsection{The mean square of an ordinary tail}
+
+\begin{lem}\label{lem:tail}
+The vector \(Z=(Z_r)_{r<Q}\) extends holomorphically to \(D\). For
+every integer \(L\ge1\),
+\begin{equation}\label{eq:tail}
+ \limsup_{T\to\infty}\frac1T\int_T^{2T}
+ \norm{Z(\,\cdot+i\tau)-Y_L(X(\tau))}^2\dd\tau
+ \ll_{U,\alpha,Q,\lambda} L^{1-2\sigma_0}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+By finite Fourier expansion of the residue indicator it suffices first
+to truncate a series with coefficients \(z^n\), \(|z|=1\), for fixed
+\(z\). Choose \(\delta>0\) with
+\((1+\delta)(2-2\sigma_0)<1\), and set \(H=\lceil T^{1+\delta}\rceil\).
+For \(s\in U\), \(T\le\tau\le2T\), write
+\(F(x)=(x+\alpha)^{-s-i\tau}\). On \(x\ge H\) we have
+\[
+ \abs{F^{(j)}(x)}\ll_{U,j} T^j x^{-\sigma_0-j}.
+\]
+For \(z=1\), integration on unit intervals, initially for \(\Re s>1\),
+gives the tail after \(H\) as
+\[
+ \frac{(H+\alpha)^{1-s-i\tau}}{s+i\tau-1}
+ -\frac12 F(H)+\int_H^\infty(\{x\}-1/2)F'(x)\dd x .
+\]
+Repeatedly integrate by parts using bounded periodic primitives of mean
+zero, obtained at each stage by subtracting a constant. At derivative
+order \(k\), the bounds for the integral and the boundary terms,
+respectively, are
+\[
+ O_{U,k}(T^kH^{1-\sigma_0-k})\qquad\text{and}\qquad
+ O_{U,k}\bigg(H^{-\sigma_0}\sum_{j<k}(T/H)^j\bigg).
+\]
+The initial quotient is separately \(O_U(H^{1-\sigma_0}/T)=o(1)\).
+
+For \(z\ne1\), multiplication of the tail by \(1-z\) gives
+\[
+ z^{H+1}F(H+1)+\sum_{n\ge H+2}z^n\big(F(n)-F(n-1)\big).
+\]
+Iterate \(k\) times. A backward difference of order \(j\) is the integral
+of \(F^{(j)}(n-t_1-\cdots-t_j)\) over the unit \(j\)-cube. This gives
+the same boundary and remainder estimates, now with constants depending
+also on \(z\). For fixed \(H\), local uniform convergence of the remainder
+integrals or sums gives the asserted continuation, with polynomial
+approximability in the area norm on \(U\) by the neighborhood result
+in Appendix~\ref{app:planar}. Taking
+\(\delta k>(1+\delta)(1-\sigma_0)\) gives a uniform \(o(1)\) for the
+tail after \(H\) in both cases.
+
+For \(L<n\le H\) the diagonal in the mean square at fixed \(s\in U\)
+is \(O_U(L^{1-2\sigma_0})\). For \(L<m<n\le H\) the cross exponential
+has average of modulus at most
+\[
+ \frac{2}{T\log(u_n/u_m)}\ll\frac{n}{T(n-m)} .
+\]
+After multiplication by \(m^{-\sigma_0}n^{-\sigma_0}\), summing over
+\(m\le n/2\) costs \(O_U(n^{1-2\sigma_0}/T)\), and the remaining
+\(m\) cost at most this times \(O(\log(2n))\).
+Thus the total off-diagonal contribution is
+\(O_U(H^{2-2\sigma_0}\log(2H)/T)=o(1)\).
+Integration over \(U\) proves \eqref{eq:tail}.
+\end{proof}
+
+\begin{prop}[Finite approximation]\label{prop:finite}
+Given \(U,K,P,\eps\) as above, there exist integers \(B\ge0\) and
+\(L_0\ge1\) such that for each \(L\ge L_0\), under the ordinary law,
+\begin{equation}\label{eq:finite}
+ \Prob\{\norm{Y_L(X)-P}_K<\eps/2\}\ \ge\ 2^{-B-1}.
+\end{equation}
+\end{prop}
+
+We prove Proposition~\ref{prop:finite} in Section~\ref{sec:transfer}.
+Its uniformity in \(L\) permits us to make the error in
+\eqref{eq:tail} small compared with \(2^{-B-1}\). The main issue is
+that \(B\) itself can be very large.
+
+\section{Large divisors of polynomial values}\label{sec:large}
+
+We require a positive proportion of polynomial values with a large
+product of prime powers. The product will eventually control simultaneous
+congruences at all the primes used to rotate a phase.
+
+\begin{prop}\label{prop:large}
+Let \(f\in\Z[t]\) be primitive and irreducible of degree \(d\ge2\)
+with positive leading coefficient. For each fixed \(C>0\) there are
+\(\eta,c_0>0\) such that for every sufficiently large \(X\), at least
+\(c_0 X\) integers \(X<n\le2X\) satisfy
+\begin{equation}\label{eq:large}
+ \prod_{p>CX}p^{v_p(f(n))}>X^{1+\eta}.
+\end{equation}
+\end{prop}
+
+\subsection{The contribution of small primes}
+
+Let \(\rho_f(p)\) be the number of roots of \(f\) modulo \(p\). We will
+use
+\begin{align}
+ \sum_{p\le y}\frac{\rho_f(p)\log p}{p}&\sim\log y,
+  &\sum_{p\le y}\frac{\rho_f(p)}p&\le\log\log y+O_f(1),
+    \label{eq:primeavg}\\
+ \sum_{y^a<p\le y^b}\frac{\rho_f(p)}p&\longrightarrow \log(b/a)
+  &&(0<a<b). \label{eq:band}
+\end{align}
+To see this, write \(A\) for the leading coefficient of \(f\) and
+let \(\theta\) be a root. The integral generator \(A\theta\) has polynomial
+\(A^{d-1}f(t/A)\). The order \(\Z[A\theta]\) has finite index in the
+ring of integers of \(\Q(\theta)\). Outside the primes dividing this
+index, \(A\) or the discriminant of the scaled polynomial, reduction
+modulo \(p\) identifies the two rings modulo \(p\). Factoring the
+polynomial there shows that the number of prime ideals of norm \(p\)
+is \(\rho_f(p)\).
+
+The simple pole at one of the Dedekind zeta function
+(Appendix~\ref{app:pole}) gives, by the logarithm and negative logarithmic
+derivative of its Euler product, as \(t\downarrow0\),
+\[
+ \sum_p\frac{\rho_f(p)}{p^{1+t}}=\log(1/t)+O_f(1),\qquad
+ \sum_p\frac{\rho_f(p)\log p}{p^{1+t}}=\frac1t+O_f(1).
+\]
+Higher powers and residue degrees greater than one contribute
+\(O_f(\sum_p(\log p)/p^2)\). On \([0,1]\) put mass
+\(\rho_f(p)(\log p)p^{-1-1/\log y}/\log y\) at \(x=p^{-1/\log y}\).
+For fixed \(j\ge0\) its \(j\)-th moment tends to \(1/(j+1)\).
+By uniform polynomial approximation and bounded total mass the measures
+converge weakly to Lebesgue measure. Interval endpoints have zero limiting
+mass. Integrating \(1/x\) on \([e^{-1},1]\) and
+\(1/(x(-\log x))\) on \([e^{-b},e^{-a}]\) gives the first asymptotic
+and \eqref{eq:band}. Finally,
+\(1-p^{-1/\log y}\le(\log p)/\log y\), so removing the factor
+\(p^{-1/\log y}\) for \(p\le y\) in the first prime series costs
+\(O_f(1)\). This proves the upper bound in \eqref{eq:primeavg}.
+
+For \(X<n\le2X\) put
+\[
+ L_X(n)=\frac1{\log X}\sum_{p\le CX}v_p(f(n))\log p .
+\]
+We claim that
+\begin{equation}\label{eq:mean}
+ \frac1X\sum_{X<n\le2X} L_X(n)=1+o(1).
+\end{equation}
+At a prime of good reduction, each root lifts uniquely through all prime
+powers by solving a linear congruence with nonzero derivative. Counting
+in residue classes gives the main term \(X\sum_{p\le CX}\rho_f(p)\log p/p\)
+before normalization, with \(O_f(X)\) from higher powers since
+\(\sum_p(\log p)\sum_{j\ge2}p^{-j}<\infty\). It suffices to count powers
+up to \(\max_{X<n\le2X}|f(n)|\ll_f X^d\), so rounding costs
+\(O_f(\log X)\) per prime. The bound \(\pi(y)\ll y/\log y\) follows by
+summing \(\sum_{m<p\le2m}\log p\le\log\binom{2m}{m}\le 2m\log 2\)
+over dyadic intervals and separating the primes below \(\sqrt y\).
+
+At each of the finitely many exceptional primes \(p\), an identity
+\(af+bf'=c\) with \(a,b\in\Z[t]\), \(0\ne c\in\Z\), gives a uniform
+bound for the number of roots modulo \(p^j\). In fact, for
+\(v=v_p(c)\) and \(j>2v+1\), the derivative at a root has valuation at
+most \(v\). Two roots congruent modulo \(p^{v+1}\) are congruent
+modulo \(p^{j-v}\) by Taylor expansion. This gives at most \(p^{2v+1}\)
+roots and total contribution \(O_f(X+\log X)\) at this prime. Now
+\eqref{eq:primeavg} proves \eqref{eq:mean}.
+
+Uniformly on our interval, \(\log|f(n)|=d\log X+O_f(1)\).
+For \(d\ge3\), \eqref{eq:mean} gives \(L_X(n)\le3/2\) on a positive
+proportion, proving Proposition~\ref{prop:large} in this case.
+For \(d=2\) we will first produce a positive proportion with
+\(L_X(n)\ge1+\kappa/2\), where \(\kappa=10^{-5}\). The mean will then
+force the downward fluctuation needed in \eqref{eq:large}.
+
+\subsection{Quadratic divisors in a short interval of residues}
+
+Write \(f(t)=At^2+Bt+D_0\), \(A>0\), and
+\(F(r,s)=Ar^2+Brs+D_0s^2\). Here \(r,s\) are integer coordinates.
+Fix a rectangle \(R=R_1\times R_2\) of positive area with closure
+in the positive quadrant so small that \(a\le F\le b_0\) on \(R\)
+for some \(0<a<b_0<2a\). Such a box exists near a point with
+\(F>0\). Take a scale \(H\) with
+\begin{equation}\label{eq:scale}
+ X^{1+\kappa}\le H^2\le X^{1+2\kappa},\qquad \Delta=X/H^2 .
+\end{equation}
+For integer pairs in \(HR\) with \((r,s)=1\) and \((s,A)=1\),
+put \(m=F(r,s)\). Then \((m,s)=1\). The least nonnegative residue
+\(n\equiv r\ol{s}\pmod m\) satisfies \(m\mid f(n)\), by multiplying
+the congruence for \(f(n)\) by \(s^2\). Moreover
+\begin{equation}\label{eq:inverse}
+ \frac nm\equiv \frac r{sm}-\frac{\ol{Ar}}s\pmod 1 .
+\end{equation}
+Indeed \(sn=r+jm\) and \(m\equiv Ar^2\pmod s\), so
+\(j\equiv-\ol{Ar}\pmod s\), where the bar now denotes inversion modulo
+\(s\).
+
+Choose a nonnegative triangular function \(w\) of height one, supported
+on a closed subinterval of \((1/a,2/b_0)\), with integral \(I>0\).
+Periodize \(w(t/\Delta)\) with period one to obtain \(W(t)\).
+Give each pair weight \(W(-\ol{Ar}/s)\). Positive weight implies
+\(X<n<2X\) for all large \(X\). In fact the support leaves a fixed
+margin in the scaled interval, and \(r/(sm)=O_R(H^{-2})=o(\Delta)\)
+in \eqref{eq:inverse}.
+
+\begin{lem}\label{lem:quadratic}
+For squarefree \(l\le H^{1/200}\) the sum \(N_l\) of these weights
+over pairs with \(l\mid m\) satisfies, uniformly in \eqref{eq:scale},
+\begin{equation}\label{eq:quad}
+ N_l=C_R I X\,\beta(l)+O_{f,R,w}(H^{2-1/50}),\qquad
+ \beta(p)=
+ \begin{cases}
+ \rho_f(p)/(p+1)&p\nmid A,\\
+ \rho_f(p)/p&p\mid A.
+ \end{cases}
+\end{equation}
+Here \(\beta\) is multiplicative on squarefree integers and \(C_R>0\)
+is independent of \(l\) and \(H\).
+\end{lem}
+
+\begin{proof}
+First consider the constant Fourier coefficient \(\widehat W(0)=I\Delta\).
+Necessarily \((s,Al)=1\), and for each such \(s\) the allowed \(r\)
+lie in \(\rho_f(l)=\prod_{p\mid l}\rho_f(p)\) residue classes modulo \(l\).
+In each class, inclusion and exclusion for \((r,s)=1\) gives the count
+\(H|R_1|\varphi(s)/(ls)+O(\tau(s))\), where \(\tau\) is the divisor
+function. For \(J=Al\),
+\[
+ \sum_{\substack{s\in HR_2\\(s,J)=1}}\frac{\varphi(s)}s
+ =H|R_2|\frac{\varphi(J)}J\prod_{p\nmid J}(1-p^{-2})
+       +O_R(\tau(J)\log(2H)).
+\]
+Expand \(\varphi(s)/s=\sum_{j\mid s}\mu(j)/j\), count the multiples
+coprime to \(J\), and use \(\sum_{j\gg_R H}j^{-2}\ll_R1/H\).
+Adding a new prime to \(J\) changes the main density by \(p/(p+1)\).
+This gives the stated \(\beta\) with
+\[
+ C_R=|R_1||R_2|\frac{\varphi(A)}{A}\prod_{p\nmid A}(1-p^{-2}).
+\]
+The unweighted error is \(O_{f,R}(H^{1+o(1)})\) since
+\(\rho_f(l)\le\tau(l)\) and \(\tau(n)\ll_\xi n^\xi\) for each \(\xi>0\).
+The latter follows from \(j+1\le p^{\xi j}\) for large primes and
+bounded ratios at the remaining primes.
+
+For a prime \(p\) consider
+\[
+ S(a',b';p)=\sum_{x\in\mathbb F_p^\times}e\big((a'x+b'x^{-1})/p\big).
+\]
+If \(b'\ne0\bmod p\), then \(|S(a',b';p)|\ll p^{3/4}\).
+Indeed the sum of \(|S|^4\) over both coefficients is \(p^2\) times
+the number of ordered quadruples with equal pair sums and equal
+reciprocal pair sums. For a nonzero pair sum the reciprocal sum
+determines the product, giving at most two choices of the second
+ordered pair. The zero sum contributes \((p-1)^2\) quadruples.
+Thus the fourth moment is at most \(3p^2(p-1)^2\). The \(p-1\)
+rescalings \((a't,b'/t)\) for \(t\ne0\bmod p\) are distinct and give
+the same sum, proving the claim.
+
+Write \(s=s_1s_2\) where \(s_1\) is the product of primes occurring
+exactly once and \(s_2\) is squarefull. There are \(O_R(H^{1-1/16})\)
+values \(s\asymp_R H\) with \(s_2>H^{1/8}\). Every squarefull number
+has the form \(j^2k^3\), so there are \(O(\sqrt Y)\) up to \(Y\) by
+summing \((Y/k^3)^{1/2}\). Sum \(O_R(H/v)\) over squarefull divisors
+\(v>H^{1/8}\) in dyadic intervals to obtain the stated bound.
+
+For the other \(s\) and \(0<|h|\le H^{1/32}\), a complete exponential
+sum over units modulo \(s\) with any linear coefficient and inverse
+coefficient \(-h\ol A\) is
+\[
+ \ll_\xi s^{3/4+\xi}s_2^{1/4}(s_1,h)^{1/4}.
+\]
+This follows by the Chinese remainder theorem, using the prime estimate
+away from \(h\) on the factors of \(s_1\), and the trivial bound at
+the remaining factors. The constant per prime is absorbed in \(s^\xi\).
+On a progression \(r=r_0+lj\), complete the interval of \(j\)'s modulo
+\(s\). Since \((s,l)=1\), each linear character in \(j\) becomes a linear
+character in \(r\) times a constant. The absolute sum of the normalized
+Fourier coefficients of the interval is \(O_R(\log(2H))\), by the
+geometric sum bound \(O(1/\min(k,s-k))\) for \(1\le k<s\) and the
+bounded number of full periods.
+
+Summing over \(s\) and the \(\rho_f(l)\) progressions, with a trivial
+bound for exceptional \(s\), costs at most
+\[
+ O_{f,R}\big(H^{2-1/16}+H^{1+3/4+1/32+1/128+o(1)}\big)
+\]
+per frequency in this range. The triangular weight satisfies
+\(\abs{\widehat W(h)}\ll_w\Delta(1+|h|\Delta)^{-2}\) by piecewise
+integration. Its Fourier coefficients have bounded absolute sum, and
+the frequencies beyond \(H^{1/32}\) cost
+\(O_{R,w}(H^2/(\Delta H^{1/32}))\) by the trivial pair count.
+Since \(\Delta^{-1}\le H^{4\kappa}\), each of the three powers of \(H\)
+is strictly below \(2-1/50\) for large \(H\). This proves
+\eqref{eq:quad}.
+\end{proof}
+
+\subsection{A lower sieve and the direction of the fluctuation}
+
+Require a distinguished prime \(q\mid m\) with
+\[
+ X^{3\kappa}<q\le X^{4\kappa}.
+\]
+Then \(q<CX\) and \(m/q\le b_0 X^{1-\kappa}<CX\) eventually.
+Consequently all prime factors of \(m\) contribute to \(L_X(n)\).
+To bound the multiplicity of the resulting \(n\)'s we also require
+\(m\) to have no prime divisor \(\le z=H^\gamma\), for a sufficiently
+small fixed \(\gamma>0\).
+
+Each \(\beta(p)<1\). In particular, at \(p\mid A\) primitivity leaves a
+nonzero polynomial of degree at most one. Since
+\(\beta(p)=\rho_f(p)/p+O_f(p^{-2})\) and \(\sum_p\beta(p)^2<\infty\),
+\eqref{eq:primeavg} and \eqref{eq:band} give
+\[
+ V(z)=\prod_{p\le z}(1-\beta(p))\gg_f\frac1{\log z},
+ \qquad \sum_{X^{3\kappa}<q\le X^{4\kappa}}\beta(q)\ \longrightarrow\ \log(4/3).
+\]
+Divide \(p\le z\) into the nonempty blocks
+\(z^{2^{-j-1}}<p\le z^{2^{-j}}\), \(j\ge0\).
+By \eqref{eq:band} the sum of \(\beta(p)\) in each is at most a fixed
+\(B_0\), using finiteness for bounded endpoints. Hence the product
+\(V_j\) of \(1-\beta(p)\) in each block is bounded below by some \(v>0\).
+
+Let \(t_j\) count the primes of block \(j\) dividing \(m\). For a
+positive integer \(L\) set
+\[
+ A_j=\one_{\{t_j=0\}},\qquad
+ U_j=\sum_{k=0}^{2L+2j}(-1)^k\binom{t_j}k,\qquad
+ D_j'=\binom{t_j}{2L+2j+1}.
+\]
+Pascal's identity gives \(0\le A_j\le U_j\) and \(U_j-A_j\le D_j'\).
+By telescoping,
+\begin{equation}\label{eq:sieve}
+ \prod_j A_j\ \ge\ \prod_j U_j-\sum_j D_j'\prod_{i\ne j}U_i .
+\end{equation}
+To evaluate the main term of this divisor expansion, take independent
+Bernoulli variables with probabilities \(\beta(p)\) in place of the
+divisibility indicators. In this auxiliary model \(\E U_j\ge V_j\)
+and
+\[
+ \E D_j'\le \frac{B_0^{2L+2j+1}}{(2L+2j+1)!}=:\Delta_j .
+\]
+Choose \(L\) so that \(\sum_{j\ge0}\Delta_j/v<1/2\).
+Factoring out \(\prod_j\E U_j\) shows that the expectation of the
+right side of \eqref{eq:sieve} is at least \(V(z)/2\).
+
+Now take \(0<\gamma<\kappa\) so small that
+\[
+ \gamma\sum_{j\ge0}2^{-j}(2L+2j+1)<1/400 .
+\]
+Multiply \eqref{eq:sieve} by \(\sum_q\one_{\{q\mid m\}}\) over the
+distinguished prime range. On expanding, each divisor tested is
+squarefree and at most \(H^{1/400+8\kappa}<H^{1/200}\).
+The prime \(q\) is uniquely recognizable since \(q>z\). Each chosen
+set of other primes has a unique decomposition into blocks. In a
+subtraction exactly one block exceeds its even cutoff, by one.
+Thus each integer divisor has coefficient of modulus at most one.
+Applying \eqref{eq:quad} term by term now costs a total error
+\[
+ O_{f,R,w}(H^{2-1/50+1/200})
+   = O_{f,R,w}\big(X^{1.985(1+2\kappa)/2}\big)=o(X/\log X).
+\]
+By multiplicativity the main term is \(C_R I X\sum_q\beta(q)\)
+times the auxiliary expectation. This yields \(\gg X/\log X\)
+triples \((r,s,q)\) of positive weight satisfying the restrictions at
+each scale, since the weights are at most one.
+
+Take scales \(H\) in geometric progression of ratio two throughout
+\eqref{eq:scale}. There are \(\gg_\kappa\log X\) scales with disjoint
+ranges \([aH^2,b_0H^2]\) for \(m\). For a fixed \(n\), each such \(m\)
+divides \(|f(n)|\ll_f X^2\) and has all its prime factors above
+\(X^{\gamma/2}\). The number of such prime factors in \(|f(n)|\),
+counted with repetition, is \(O_{f,\gamma}(1)\). This bounds the number
+of divisors \(m\) and choices of \(q\) across all scales. For fixed
+\(m,n\), distinct primitive pairs give distinct slopes in a bounded
+interval. Their cross determinant is divisible by \(m\), so two slopes
+are separated by at least \(m/(ss')\gg_R1\). This also bounds the
+number of pairs.
+
+There is therefore a constant \(c_1>0\) such that at least \(c_1 X\)
+distinct \(n\) satisfy
+\[
+ L_X(n)\ge\frac{\log(aX^{1+\kappa})}{\log X}\ge1+\kappa/2 .
+\]
+By \eqref{eq:mean} the mean of \((1-L_X)_+\) is at least
+\(c_1\kappa/2-o(1)\). Since \(0\le(1-L_X)_+\le1\), a positive
+proportion have \(L_X<1-c_1\kappa/4\). Subtracting from
+\(\log|f(n)|/\log X=2+O_f(1/\log X)\) proves \eqref{eq:large}
+for any sufficiently small \(\eta>0\). This completes the proof of
+Proposition~\ref{prop:large}.
+
+\section{Selecting indices and preserving relations}\label{sec:selection}
+
+From now on \(f\) is the primitive minimal polynomial of \(-\alpha\)
+with positive leading coefficient and \(d=\deg f\). Write
+\(I_j=(2^j,2^{j+1}]\), with \(M=2^j\) when considering \(I_j\). For
+\(g\in I_j\) put
+\[
+ D_g=\prod_{p>4M}p^{v_p(f(g))}.
+\]
+
+\begin{lem}\label{lem:select}
+There are \(0<\eta<1\) and a set \(G\) of positive integers with
+\(D_g>g^{1+\eta}\) for \(g\in G\), such that
+\begin{equation}\label{eq:avoid}
+ g,h\in G,\quad g<h,\quad p\mid D_g
+ \quad\Longrightarrow\quad h\not\equiv g\pmod p .
+\end{equation}
+In every sufficiently large \(I_j\), each residue class modulo \(Q\)
+contains \(\asymp_{\alpha,Q} M/j^2\) members of \(G\) spaced at least
+\(j^2\) apart within the class.
+\end{lem}
+
+\begin{proof}
+Apply Proposition~\ref{prop:large} to the primitive part of \(f(Qt+r)\)
+with \(X=M/Q\), \(C=4Q\). The affine substitution preserves
+irreducibility over \(\Q\). The fixed content has no prime divisor
+above \(4M\) for large \(M\), and the endpoints change the count by
+\(O(1)\). Reducing the exponent to allow for \(g\le2M\), we have
+\(\gg_{\alpha,Q}M\) candidates in each class for one common \(\eta>0\).
+We begin far enough out that all relevant primes are of good reduction.
+The number of prime factors of \(D_g\), even with multiplicity, is
+bounded in terms of \(f\) since each exceeds \(4M\) and
+\(|f(g)|\ll_f M^d\).
+
+Select successively by blocks, starting at \(i_0\). No candidate
+excludes another in its own block. In \(I_j\), each earlier \(g\) and
+\(p\mid D_g\) exclude at most \(2M/p\) indices because the differences
+\(h-g\) are \emph{positive} multiples of \(p\). With
+\(O_Q(2^i/i^2)\) selections in block \(i\), the total excluded is
+\(O_{f,Q}(M\sum_{i\ge i_0}i^{-2})\). Take \(i_0\) large enough to leave
+a positive proportion in each class. A maximal \(j^2\)-spaced subset
+of the survivors in each class has the required upper bound by spacing
+and lower bound by covering the survivors with intervals of radius
+\(j^2\). This closes the induction.
+\end{proof}
+
+\subsection{Lifted roots}
+
+For \(g\in G\) and \(p\mid D_g\) let \(a_k\bmod p^k\) be the unique
+compatible lifts of the simple root \(g\bmod p\) of \(f\). Put
+\[
+ v_{g,p}(u_n)=\max\big(\{0\}\cup\{k\ge1:n\equiv a_k\pmod{p^k}\}\big),
+ \qquad e_g(n)=\big(v_{g,p}(u_n)\big)_{p\mid D_g},
+\]
+ordering coordinates by increasing prime. These integers are finite
+and at most \(v_p(f(n))\) in the corresponding coordinate. Define
+\(v_g=e_g(g)\). Uniqueness of lifting gives
+\(v_g=(v_p(f(g)))_{p\mid D_g}\).
+
+\begin{lem}\label{lem:lifts}
+Each \(v_{g,p}\) extends additively to the multiplicative group generated
+by the \(u_n\). Also \(e_g(n)=0\) for \(n<g\), for \(n\in G\setminus\{g\}\)
+and for every \(n\ne g\) in the block of \(g\). For any \(m\ge0\),
+\begin{equation}\label{eq:completehit}
+ e_g(m)=k v_g,\quad k\in\Z_{\ge1}\quad\Longrightarrow\quad
+ D_g\mid m-g .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Clear a multiplicative relation into an equality of two products.
+Replacing each \(n+\alpha\) by \(n-t\) gives a polynomial difference
+vanishing at \(-\alpha\), divisible by \(f(t)\) in \(\Z[t]\) by Gauss's
+lemma. Evaluate at \(a_k\bmod p^k\) with \(k\) larger than both sums
+of the proposed valuations. For each product the valuation of this
+residue is exactly its sum. The residues agree, so the sums agree.
+This proves the group assertion. The zero statements follow from
+\(p>4M\) for \(g\in I_j\) and \eqref{eq:avoid}. In
+\eqref{eq:completehit} the lifts for \(m\) and \(g\) agree at least
+through \(p^{v_p(f(g))}\) for every \(p\mid D_g\). Multiply these
+prime powers.
+\end{proof}
+
+\begin{example}
+With \(f(t)=t^3+2t+1\), take \(-\alpha\) to be its real root.
+One has \(D_8=23^2\). At \(m=31,537,8472\) the valuations at the
+root \(8\bmod 23\) are respectively \(1,2,3\). The last \(m\) satisfies
+\(D_8\mid m-8\), although \(3\) is not a multiple of \(2\).
+Thus the converse of \eqref{eq:completehit} fails. Also
+\(D_{47}=223\cdot233\) and \(D_{52}=223\cdot631\) share a prime,
+but no \(m\) can belong to both of their prescribed classes modulo
+\(223\).
+\end{example}
+
+\subsection{Counting simultaneous congruences}
+
+For \(C\subset G\cap[1,M]\) set
+\[
+ A_C=\prod_{g\in C}g,\qquad
+ N_C=\#\{m\in I_j:D_g\mid m-g\text{ for every }g\in C\}.
+\]
+The empty product is one. These counts include all \(m\) satisfying
+the congruences, independently of any later random choices.
+
+\begin{lem}\label{lem:incidence}
+For each \(0<c<\eta/(2d(1+\eta))\),
+\begin{equation}\label{eq:incidence}
+ \sum_{C\subset G\cap[1,M]} A_C^c N_C\ll_{f,c,\eta} M.
+\end{equation}
+If \(N_C>0\), then \(A_C\ll_f M^d\).
+\end{lem}
+
+\begin{proof}
+Interchanging the sums gives \(\sum_{m\in I_j}\prod_{g\in J(m)}(1+g^c)\),
+where \(J(m)=\{g\in G:g\le M,\ D_g\mid m-g\}\). Write \(R=2M\).
+Each \(D_g\) here is at most \(R\), since \(m>g\). A prime common
+to two of these divisors would contradict \eqref{eq:avoid}. Therefore
+\(\prod_{g\in J(m)}D_g\) divides \(|f(m)|\ll_f R^d\). This also gives
+the assertion about \(A_C\).
+
+Fix \(2dc<\nu<\eta/(1+\eta)\). For each \(m\) we can choose a subset
+\(J'\subset J(m)\) with \(D'=\prod_{g\in J'}D_g\le R\) and
+\[
+ \prod_{g\in J(m)}(1+g^c)\ll (D')^\nu .
+\]
+When the full product of moduli is at most \(R\), take all of \(J(m)\)
+and use \(1+g^c\le D_g^\nu\) beyond a fixed finite set. Otherwise take
+one modulus in \([\sqrt R,R]\) if possible, or multiply smaller ones
+up to the first crossing of \(\sqrt R\). The full weight is at most
+\(2^{|J(m)|}|f(m)|^c\ll R^{dc+o(1)}\), since
+\(2^{|J(m)|}\le\tau(|f(m)|)\). The inequality follows from \(\nu>2dc\).
+
+For each possible \(J'\), the Chinese remainder theorem gives at most
+\(2R/D'\) choices of \(m\). Summing the last bound costs at most a
+constant times
+\[
+ R\prod_{g\in G}(1+D_g^{\nu-1})\ll R ,
+\]
+since \((1+\eta)(1-\nu)>1\). Only subsets with pairwise coprime
+moduli occurred in the count. Enlarging the final nonnegative sum to
+all subsets is harmless.
+\end{proof}
+
+\section{A first moment under adaptive rotations}\label{sec:adaptive}
+
+\subsection{Changing a finite law}
+In a finite consecutive range of blocks mark \(g\in G\cap I_j\)
+independently with probability \(p_g=g^{-\delta_j}\), independently
+also of all ordinary phases. Outside this range there are no marks.
+Write \(S\) for the marked set. The ordinary vector is taken long
+enough to contain the blocks under consideration. A final block can be
+completed by adjoining ordinary phases and assigning zero coefficients
+at the extra indices.
+
+For each \(g\in S\) introduce a vector \(z_g\) of unit complex numbers
+with one coordinate for each prime of \(D_g\). Write
+\(z_g^e=\prod_p z_{g,p}^{e_p}\) and put
+\begin{equation}\label{eq:rotation}
+ X'_m=X_m\prod_{g\in S}z_g^{e_g(m)} .
+\end{equation}
+For fixed marks and fixed angles this transformation preserves the
+ordinary law. Indeed each monomial in \eqref{eq:characters} of
+expectation one is unchanged by Lemma~\ref{lem:lifts}, and those of
+zero expectation retain that expectation. Uniform approximation gives
+the assertion for continuous functions and hence equality of laws.
+
+Include the entire ordinary phase vector and all marks in the initial
+information. Draw \(z_g\) in increasing order of \(g\). At step \(g\)
+let \(\mathcal F_{g-}\) contain the initial information and all earlier
+angles. Allow any \(\mathcal F_{g-}\)-measurable choice of \(a_g\)
+with \(|a_g|\le1/2\), and use the conditional density
+\begin{equation}\label{eq:law}
+  1+a_g\ol{z_g^{v_g}}+\ol{a_g}z_g^{v_g}
+\end{equation}
+relative to normalized Haar measure on the coordinate torus. This lies
+in \([0,2]\) and has integral one. Character orthogonality gives
+\begin{equation}\label{eq:conditional}
+ \E(z_g^{v_g}\mid\mathcal F_{g-})=a_g,\qquad
+ \E(z_g^e\mid\mathcal F_{g-})=0\quad(e\notin\Z v_g).
+\end{equation}
+This calculation allows nonprimitive \(v_g\).
+
+Two consequences are important. First, \(X'_g=X_g z_g^{v_g}\) at a
+marked index by Lemma~\ref{lem:lifts}. Every unmarked \(X'_m\) in
+\(I_j\) is known before any angles in \(I_j\) are drawn. All primes
+used in this or a later block exceed the entire current block.
+Second, if at most \(B\) indices can be marked, then for every Borel
+event \(E\) of the phase vector,
+\begin{equation}\label{eq:domination}
+ \Prob\{X'\in E\}\le 2^B\Prob\{X\in E\}.
+\end{equation}
+To prove this, first bound the product of successive densities by
+\(2^B\) pointwise for each ordinary vector and set of marks.
+After this bound the angles have product Haar measure. Integrate over
+the ordinary vector for fixed marks and angles and use invariance.
+This order allows the original rules to use the entire ordinary vector.
+
+\subsection{The uniform estimate}
+
+Fix constants
+\begin{equation}\label{eq:delta}
+ \begin{gathered}
+  0<\delta_-<\delta_+<1/2,\qquad
+  0<c<\frac{\eta}{2d(1+\eta)},\\
+  0<\eps_1<\tfrac14\min\{\delta_-,\,c(1-2\delta_+)\}.
+ \end{gathered}
+\end{equation}
+Take \(\delta_i\in[\delta_-,\delta_+]\) and assign an exponent also to
+blocks after marking ends. For the block \(I_j\) being estimated, assume
+that each earlier eligible index \(g\in G\cap I_i\), \(i<j\), satisfies
+\begin{equation}\label{eq:slow}
+  g\ge\sqrt{\log M}\quad\Longrightarrow\quad
+  \delta_i\ge\delta_j-\eps_1,\qquad M=2^j .
+\end{equation}
+
+\begin{prop}\label{prop:first}
+There is a \(\rho>0\) depending only on the constants in
+\eqref{eq:delta} such that, for every sufficiently large \(j\) as in
+\eqref{eq:slow} and deterministic \(|b_m|\le1\),
+\begin{equation}\label{eq:first}
+ \E\left|\sum_{m\in I_j\setminus S}b_m X'_m\right|
+       \ll M^{1-\delta_j-\rho}.
+\end{equation}
+The estimate is uniform in the choices in \eqref{eq:law}, the marking
+range and the length of the ordinary vector.
+\end{prop}
+
+\begin{proof}
+Fix the marks. We distinguish two kinds of occurrence. For each \(m\in I_j\setminus S\), consider the marked
+indices \(g\) with \(e_g(m)\ne0\). They are all in earlier blocks.
+Call an occurrence \emph{complete} if \(e_g(m)=k v_g\) for a positive
+integer \(k\), and \emph{partial} otherwise. If \(C\) is the set of
+complete indices, \eqref{eq:completehit} puts \(m\) among the \(N_C\)
+integers of Lemma~\ref{lem:incidence}.
+
+Partition the sum first by \(C\) and the exact vectors \(e_g(m)\) for
+\(g\in C\). Next fix the \emph{ordered list} of partial vectors, in
+increasing order of their indices, recording each vector's length and
+entries. At this stage the indices of the partial occurrences are still
+free. In a class of this partition write \(T\) for the increasing tuple
+of partial indices and \(E_T\) for the set of \(m\)'s giving that tuple.
+The class sum has the form
+\[
+ Z_* = U_C\sum_T U_T\sum_{m\in E_T} b_m X_m ,
+\]
+where \(U_C\) is the common complete multiplier and \(U_T\) is the
+product of the partial characters at \(T\). The factor \(U_C\) has
+modulus one and disappears in \(|Z_*|^2\) even if it depends on some
+of the partial angles.
+
+\medskip
+\noindent\emph{Orthogonality for a fixed ordered list.}
+For \(T\ne T'\) take the largest \(g\) in the symmetric difference of
+the tuples. The indices larger than \(g\) form a common suffix. Their
+vectors agree because they have the same positions counted from the
+end of the fixed list. Thus their characters cancel pointwise in
+\(U_T\ol{U_{T'}}\). At \(g\) there remains just one partial character
+or its conjugate. All smaller factors are \(\mathcal F_{g-}\)-measurable.
+By \eqref{eq:conditional} the conditional expectation is zero. Taking
+expectation back to the initial information gives
+\[
+ \E\big(|Z_*|^2\mid S,X\big)
+      =\sum_T\left|\sum_{m\in E_T} b_m X_m\right|^2 .
+\]
+Each \(E_T\) depends only on the marks and the arithmetic. The marks
+are independent of \(X\), so \eqref{eq:characters} and disjointness give
+\begin{equation}\label{eq:class}
+ \E\big(|Z_*|^2\mid S\big)=\sum_T\sum_{m\in E_T}|b_m|^2\le N_C .
+\end{equation}
+
+The following example explains why the list has to be ordered. For scalar \(v_1=v_2=v_3=2\), take \(a_1=a_2=0\) and \(a_3=\ol{z_1} z_2^3/4\). The monomials
+\(z_1z_3^3\) and \(z_2^3z_3\) have the same unordered partial exponents,
+yet
+\[
+ \E\big(z_1z_3^3\,\ol{z_2^3z_3}\big)
+ =\E\big(z_1\ol{z_2}^{\,3}a_3\big)=1/4 .
+\]
+They belong to different ordered lists in the calculation above.
+
+\medskip
+\noindent\emph{Number of specifications.}
+For fixed \(C\), the number of classes with nonempty sum is \(M^{o(1)}\),
+uniformly in the marks. Indeed, at a given \(m\) a rational prime
+can contribute a positive entry at only one index by \eqref{eq:avoid}.
+That entry is at most \(v_p(f(m))\). Thus the entry sum is at most
+\(L\ll_f\log M\). If there are \(h\) nonzero vectors, then
+\(h!\le |f(m)|\ll_f M^d\), so \(h\ll_f\log M/\log\log M\).
+Lengths are bounded in terms of \(f\). Listing first the complete
+vectors in the order of \(C\), then the partial vectors in their own
+order, takes at most \(\exp(O_f(h+1))\) choices for lengths and the
+division into two lists. The nonnegative entries in \(r\ll_f h\) slots
+have at most \(\binom{L+r}r\) choices. For \(r>0\) the logarithm of this
+number is at most \(r\log(e(L+r)/r)=o(\log M)\), uniformly in this
+range. Summation over \(h\) preserves the bound. The tuples \(T\)
+have already been summed in \eqref{eq:class}.
+
+\medskip
+\noindent\emph{Averaging the marks.}
+By \eqref{eq:class} each class costs at most \(\sqrt{N_C}\) in first
+moment given the marks. For fixed \(C\) the direct bound on all its
+terms together is \(N_C\). Either bound requires \(C\subset S\), an
+event of probability at most
+\[
+ M^{o(1)}A_C^{-\delta_j+\eps_1}
+\]
+by independence and \eqref{eq:slow}. The exempt indices cost at most
+\(\prod_{g<\sqrt{\log M}}g=M^{o(1)}\), even taking all positive integers
+in the product.
+
+For \(A\le A_C<2A\) there are \(O_\xi(A^{1+\xi})\) possible sets for
+any \(\xi>0\), by expanding \(\prod_{g\in G}(1+g^{-1-\xi})\).
+Only \(A_C\ll_f M^d\) matter. Cauchy--Schwarz with
+\(\sum_C N_C\ll M\) bounds the sum of \(\sqrt{N_C}\) on this interval.
+Alternatively \eqref{eq:incidence} gives
+\(\sum_{A\le A_C<2A}N_C\ll M A^{-c}\).
+Including the marking probabilities, we obtain the bound
+\begin{equation}\label{eq:crossing}
+ M^{o(1)}\min\left\{
+ M^{1/2}A^{1/2-\delta_j+\eps_1},\
+ M A^{-c-\delta_j+\eps_1}\right\}.
+\end{equation}
+Here \(M^{o(1)}\) permits a loss \(O_\xi(M^\xi)\) for every fixed
+\(\xi>0\). The first power increases in \(A\) and the second decreases.
+They meet at \(A=M^{1/(1+2c)}\), where their common exponent of \(M\)
+is below \(1-\delta_j\) by at least
+\[
+ \frac{c(1-2\delta_+)-\eps_1}{1+2c}>0 .
+\]
+Taking \(\rho\) smaller than half this gap absorbs the subpower losses
+and the \(O_f(\log M)\) dyadic intervals. This proves \eqref{eq:first}.
+\end{proof}
+
+\section{Approximation with small coefficients}\label{sec:density}
+
+We now choose the means we want at marked indices. Two uses of
+interpolation will be needed. The first gives density in the area norm.
+The second, in Section~\ref{sec:correction}, cancels the contribution
+from the unmarked terms of a block.
+
+\begin{lem}\label{lem:interp}
+Suppose \(0\le x_1<\cdots<x_k\le2\) and
+\(x_l-x_i\ge b(l-i)/k\) for \(l>i\), where \(b>0\).
+For the Lagrange polynomials
+\(L_i(x)=\prod_{l\ne i}(x-x_l)/(x_i-x_l)\), both the sum of the
+absolute coefficients of each \(L_i\) and
+\(\sup_{[0,2]}\sum_i |L_i(x)|\) are bounded by \(C_b^k\).
+\end{lem}
+
+\begin{proof}
+The denominator is at least
+\((b/k)^{k-1}(i-1)!(k-i)!\) in modulus. The numerator has coefficient
+sum in absolute value at most \(3^{k-1}\) and modulus at most \(2^{k-1}\)
+on the interval. Sum the bounds using
+\(\sum_i1/((i-1)!(k-i)!)=2^{k-1}/(k-1)!\) and
+\(\log(k!)=k\log k+O(k)\).
+\end{proof}
+
+
+\begin{prop}\label{prop:dense}
+For \(\sigma_1<t<1\) and any \(N\ge1\), the finitely supported sums
+\begin{equation}\label{eq:dense}
+ \sum_{\substack{g\in G\\g>N}}c_g w_g,\qquad |c_g|\le g^{t-1},
+\end{equation}
+are dense in \(\HH^Q\).
+\end{prop}
+
+\begin{proof}
+Work in one residue class \(r\) at a time. The closure in \(\HH\) of
+the corresponding scalar sums is convex. If it is proper, Hilbert
+space projection of an exterior point gives a nonzero continuous
+complex linear functional \(\ell\) with real part bounded above on
+the sums. Explicitly take the inner product, linear in its first
+variable, against the difference of the point and its projection.
+Choosing the coefficients separately, absorbing the factors \(e(g\lambda)\),
+we obtain
+\begin{equation}\label{eq:phibound}
+ \sum_{\substack{g\in G,\ g>N\\g\equiv r\pmod Q}}
+   g^{t-1}|\Phi(\log u_g)|<\infty,\qquad
+ \Phi(x)=\ell\big(s\mapsto e^{-sx}\big).
+\end{equation}
+
+Lemma~\ref{lem:select} gives \(\gg M/j^2\) indices of this class in
+\(I_j\). By \eqref{eq:phibound}, at least half of them satisfy
+\(\abs{\Phi(\log u_g)}\ll j^2 M^{-t}\). Their logarithms have spacing
+\(\gg j^2/M\). From this ordered set choose
+\(k=\lceil3\log M/\log\log M\rceil\) indices at nearly equally spaced
+ranks. The nodes
+\(x_i=\log(u_{g_i}/M)\in[0,2]\) satisfy the hypothesis of
+Lemma~\ref{lem:interp} for a fixed \(b>0\), since successive chosen
+ranks differ by \(\gg M/(j^2 k)\).
+
+The Taylor polynomial of degree \(k-1\) for
+\(\Phi(\log M+x)\) at \(x=0\) has error
+\(O_{\ell,U}(M^{-\sigma_0}C_U^k/k!)\) uniformly on \([0,2]\).
+Indeed expand \(M^{-s}e^{-sx}\) in \(\HH\) before applying \(\ell\).
+Interpolating the polynomial exactly at the chosen nodes gives
+\[
+ \sup_{\log M\le x\le\log(2M)}\abs{\Phi(x)}
+ \le M^{-t+o(1)}+M^{-\sigma_0-3+o(1)},
+\]
+since \(C^k=M^{o(1)}\) for fixed \(C\) and \(k!=M^{3+o(1)}\).
+
+Choose \(\sigma_1<t_0<t\). The integral
+\(\int_0^\infty e^{zx}\Phi(x)\dd x\) is holomorphic on \(\Re z<t_0\).
+For \(\Re z<\sigma_0\), norm convergence identifies it with
+\(\ell((s-z)^{-1})\). Use the same inner product to extend \(\ell\)
+to \(L^2(U)\), so the latter expression defines a holomorphic function
+on the exterior of \(\ol U\). The overlap of this exterior with
+\(\Re z<t_0\) is connected and the two domains cover the plane.
+The functions therefore define an entire function. It tends to zero
+at infinity by the exterior formula, hence vanishes by Liouville's
+theorem. Expansion there gives \(\ell(s^j)=0\) for all \(j\ge0\).
+This contradicts the definition of \(\HH\). Taking the union of the
+finitely many supports over the residue classes proves the proposition.
+\end{proof}
+
+\subsection{A finite choice for every prefix}
+
+Choose the constants of \eqref{eq:delta} with
+\begin{equation}\label{eq:margins}
+ 0<\delta_-<1-\sigma_1,\qquad
+ 1-\sigma_0<\delta_+<1/2,\qquad
+ \sigma_1<t<1-\delta_- .
+\end{equation}
+These choices leave \(\rho>0\) in Proposition~\ref{prop:first}. Fix an
+area norm tolerance \(h>0\) and take \(N=2^{j_0}\) for a sufficiently
+large \(j_0\). All lower bounds on \(j_0\) below will be independent of
+the length of the forthcoming construction.
+
+The possible prefixes \(Y_N(X)\) form a compact set in \(\HH^Q\) by
+continuity on a finite torus. For each prefix, Proposition~\ref{prop:dense}
+gives a vector \(V=\sum_{g>N}c_g w_g\) as in \eqref{eq:dense} with
+\[
+ \norm{Y_N(X)+V-P}<h,\qquad
+ |c_g|\le g^{t-1}\le \tfrac18 g^{-\delta_-} .
+\]
+The last inequality holds for large \(j_0\) by \eqref{eq:margins}.
+The same vector works on an open neighborhood of the given prefix.
+Take a finite subcover and for the observed prefix choose the first
+applicable member. The coefficients are measurable functions only of
+the prefix. The union of all supports in this cover has a deterministic
+finite upper bound. Put \(c_g=0\) elsewhere.
+
+\subsection{The range of marking}
+
+Begin with \(\delta_j=\delta_-\) at \(j_0\) and keep it through a block
+containing the upper bound just obtained. Then increase it to \(\delta_+\)
+in a finite number of jumps of size at most \(\eps_1\). If one jump
+starts at block \(i\), place the next at a block \(j\) so large that
+\(\sqrt{\log(2^j)}>2^i\). At that next jump, every index preceding
+block \(i\) is below the threshold in \eqref{eq:slow}, and the remaining
+earlier exponents differ from the new exponent by at most one jump.
+This proves \eqref{eq:slow} on the whole schedule. End marking at the
+first block \(j_*\) with exponent \(\delta_+\), including that block.
+Keep \(\delta_j=\delta_+\) for \(j>j_*\). The threshold only increases,
+so \eqref{eq:slow} persists.
+
+Mark independently as in Section~\ref{sec:adaptive} throughout
+\(j_0\le j\le j_*\). The primary part of the desired mean at a marked
+index is \(c_g/p_g\), of modulus at most \(1/8\). The sum of these primary parts differs from \(V\) by a random vector
+\(E_1\) satisfying
+\begin{equation}\label{eq:e1}
+ E_1=\sum_{g\in S}\frac{c_g}{p_g}w_g-V,\qquad
+ \E\norm{E_1}^2\ll_U\sum_{g>N}g^{-2\sigma_0}.
+\end{equation}
+Indeed, conditional on the ordinary phases the scalar errors are
+independent and centered, of variance
+\(|c_g|^2(1-p_g)/p_g\le p_g/64\), and
+\(\norm{w_g}^2\le |U|g^{-2\sigma_0}\). This estimate is independent of
+the finite cover and its support bound.
+
+\section{Correction of the logarithmic moments}\label{sec:correction}
+
+For \(j_0\le j\le j_*\), let \(M=2^j\) and put
+\[
+ k=k_j=\left\lceil\frac{4\log M}{\log\log M}\right\rceil,\qquad
+ x_m=\log(u_m/M)\in[0,2]\quad(m\in I_j).
+\]
+Before drawing the angles in this block, compute
+\[
+ H_{r,l}=\sum_{\substack{m\in I_j\setminus S\\m\equiv r\pmod Q}}
+              e(m\lambda)X'_m x_m^l,\qquad 0\le r<Q,\quad 0\le l<k .
+\]
+All these quantities are already known. By \eqref{eq:first} with
+deterministic coefficients restricted to class \(r\) and divided by
+\(2^l\), Markov's inequality and a union bound give
+\begin{equation}\label{eq:failmoment}
+ \Prob\!\left\{\max_{r,l}|H_{r,l}|> M^{1-\delta_j-\rho/2}\right\}
+      \ll Qk2^kM^{-\rho/2}.
+\end{equation}
+The bound is unconditional and uniform in the earlier rules.
+
+\subsection{Disjoint lists of marked nodes}
+
+In each class order \(G\cap I_j\) by index, partition the indices of
+that class into \(2k\) consecutive groups of sizes differing by at most
+one and retain the odd groups. By Lemma~\ref{lem:select} each retained
+group contains \(\gg M/(j^2k)\) indices. Any choice of one node per
+retained group has logarithmic separation at least \(b|i-i'|/k\)
+between positions \(i,i'\) for a fixed \(b>0\). Indeed, there are at
+least \(|i-i'|\) skipped groups between them, the indices are separated
+by \(j^2\) within the class, and the logarithm has derivative
+\(\gg1/M\) in this range.
+
+Each retained group has expected mark count
+\(\gg M^{1-\delta_j}/(j^2 k)\) and variance at most the mean. By
+Chebyshev's inequality and a union bound the probability that any
+such count falls below half its mean is
+\begin{equation}\label{eq:failcount}
+ \ll Qj^2 k^2 M^{-1+\delta_j}.
+\end{equation}
+When all counts pass this test, let \(R_j\) be their minimum over
+groups and classes. In each class form \(R_j\) disjoint lists of
+\(k\) marked nodes by taking the first mark in each retained group,
+then the second, and so on. In particular,
+\(R_j\gg M^{1-\delta_j}/(j^2 k)\).
+
+
+\subsection{The choice of the conditional means}
+
+When both tests \eqref{eq:failmoment} and \eqref{eq:failcount} succeed,
+solve, for each list \(\mathcal L\) in class \(r\),
+\begin{equation}\label{eq:correct}
+ \sum_{g\in\mathcal L}e(g\lambda)d_g x_g^l
+       =-H_{r,l}/R_j,\qquad 0\le l<k .
+\end{equation}
+Put \(d_g=0\) on unused nodes, and on the whole block if either test
+fails. The coefficient matrix in \eqref{eq:correct} is a Vandermonde
+matrix times a diagonal matrix of unit phases. Up to that phase, row
+\(i\) of the inverse consists of the coefficients of the Lagrange
+polynomial for node \(i\). Lemma~\ref{lem:interp} gives
+\begin{equation}\label{eq:small}
+ |d_g|\ll C_b^k j^2 k M^{-\rho/2}\le1/8
+\end{equation}
+for all sufficiently large starting blocks. Thus for every \(g\in S\)
+we may use \eqref{eq:law} with
+\[
+ a_g=\ol{X_g}\big(c_g/p_g+d_g\big).
+\]
+The quantity in parentheses is known before step \(g\) and has modulus
+at most \(1/4\). By \eqref{eq:conditional} and Lemma~\ref{lem:lifts}
+it is exactly the conditional mean of \(X'_g\).
+
+The resulting centered errors at marked indices are martingale
+differences with squared modulus at most \(4\). In particular
+\begin{equation}\label{eq:e2}
+ E_2=\sum_{g\in S}\big(X'_g-c_g/p_g-d_g\big)w_g,\qquad
+ \E\norm{E_2}^2\ll_U\sum_{g>N}g^{-2\sigma_0}.
+\end{equation}
+Indeed condition at the later index of each cross term, keeping the
+marks in the initial information. The definition on failed blocks is
+important here. All preceding moment estimates hold on the original
+probability space of the construction, without any conditioning on
+success.
+
+Let the remaining vector of this block be
+\[
+ B_j(s)=\sum_{m\in I_j\setminus S} X'_m w_m(s)
+             +\sum_{g\in I_j\cap S}d_g w_g(s).
+\]
+On success, summing \eqref{eq:correct} over the lists shows that,
+after factoring out \(M^{-s}\), the first \(k\) powers of \(x_m\) in
+the expansion of \(e^{-s x_m}\) contribute zero in each coordinate.
+The uniform Taylor remainder for \(0\le x_m\le2\) and \(s\in U\) gives
+\begin{equation}\label{eq:tay}
+ \norm{B_j}\ll_{U,Q} M^{1-\sigma_0}\frac{C_U^k}{k!}
+     =M^{1-\sigma_0-4+o(1)} .
+\end{equation}
+Both failure bounds and the right side of \eqref{eq:tay} are summable
+in \(j\) starting at \(j_0\), with sums tending to zero as \(j_0\to\infty\).
+Indeed \(k=\lceil4\log M/\log\log M\rceil\), so \(k!=M^{4+o(1)}\),
+\(C^k=M^{o(1)}\) for fixed \(C\), and \(\delta_j\le\delta_+<1/2\).
+The same bounds hold if the finite range ends arbitrarily late.
+
+\section{Stopping the rotations and completing the proof}\label{sec:transfer}
+
+\subsection{Blocks after the last change}
+
+Fix \(L\ge 2^{j_*+1}\). For \(j>j_*\) write
+\[
+ T_{j,L}(s)=\sum_{\substack{m\in I_j\\m\le L}} X'_m w_m(s).
+\]
+There are no marks in this block, but the phases may have been changed
+by earlier rotations. For fixed \(s\in U\) and one residue class apply
+Proposition~\ref{prop:first} with
+\(b_m=M^{\sigma_0}e(m\lambda)u_m^{-s}\) on the relevant indices and
+zero elsewhere. These coefficients have modulus at most one. The first
+inequality in \eqref{eq:disk}, followed by integration of the pointwise
+bound and summation over the classes, yields
+\begin{equation}\label{eq:late}
+ \E\norm{T_{j,L}}_K\ll_{U,K,Q} M^{1-\delta_+-\rho-\sigma_0}.
+\end{equation}
+This exponent is negative by \eqref{eq:margins}. The sum for \(j>j_*\)
+is bounded by the sum of the same majorants for \(j\ge j_0\), which
+tends to zero independently of \(L\). Only a first moment under the
+changed law is used in this step.
+
+\subsection{The uniform probability lower bound}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Choose \(h>0\) so small that an area norm at most \(4h\) implies
+uniform norm \(<\eps/4\) on \(K\), by \eqref{eq:disk}. We have the
+identity
+\begin{equation}\label{eq:error}
+ Y_L(X')-P=(Y_N(X)+V-P)+E_1+E_2
+            +\sum_{j=j_0}^{j_*} B_j+\sum_{j>j_*}T_{j,L}.
+\end{equation}
+In particular the prefix retains its ordinary phases. We explain the
+order of the choices.
+
+First take \(j_0\) large enough for \eqref{eq:small} and the primary
+coefficient bound, and for the following four probability estimates.
+The sums of the bounds in \eqref{eq:failmoment} and
+\eqref{eq:failcount} over \(j\ge j_0\) make the probability of any
+block failure \(<1/8\). On success the sum of the bounds in
+\eqref{eq:tay} is \(<h\). By \eqref{eq:e1} and \eqref{eq:e2}, each
+event \(\norm{E_i}\ge h\) has probability \(<1/8\).
+By \eqref{eq:late} and Markov's inequality the event
+\(\norm{\sum_{j>j_*}T_{j,L}}_K\ge\eps/4\) has probability \(<1/8\).
+Every majorant used here depends on the starting block but is uniform
+in the cover, the subsequent schedule and \(L\).
+
+Next fix \(N=2^{j_0}\), the finite cover, its common support bound and
+the schedule through \(j_*\). Put
+\[
+ L_0=2^{j_*+1},\qquad B=\#\{g\in G:N<g\le L_0\}.
+\]
+For every \(L\ge L_0\) the union of the four exceptional events has
+probability at most \(1/2\). Outside that union, the terms in
+\eqref{eq:error} through the sum of the \(B_j\)'s have total area norm
+less than \(4h\). Adding the last tail gives uniform error \(<\eps/2\).
+By \eqref{eq:domination} the ordinary probability is at least
+\(2^{-B-1}\). Both \(B\) and \(L_0\) were fixed independently of \(L\).
+\end{proof}
+
+
+\subsection{From the ordinary law to the theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Y}]
+For the polynomial problem on the rectangle \(K\), take a continuous
+function of \(\norm{Y_L(X)-P}_K\) with values in \([0,1]\), equal to
+one up to \(\eps/2\) and zero from \(3\eps/4\) onwards. Its expectation
+is at least \(2^{-B-1}\) by Proposition~\ref{prop:finite}. The map from
+the phase vector to the uniform error is continuous. By
+\eqref{eq:equid}, for every fixed \(L\ge L_0\),
+\[
+ \liminf_{T\to\infty}\frac1T\meas\left\{\tau\in[T,2T]:
+  \norm{Y_L(X(\tau))-P}_K<3\eps/4\right\}\ge 2^{-B-1}.
+\]
+By Lemma~\ref{lem:tail}, \eqref{eq:disk} and Markov's inequality, the
+upper density on \([T,2T]\) of shifts with
+\(\norm{Z(\,\cdot+i\tau)-Y_L(X(\tau))}_K\ge\eps/4\) is at most
+\(C_{U,K,Q,\alpha,\lambda,\eps} L^{1-2\sigma_0}\).
+Now choose a single \(L\ge L_0\) making this at most \(2^{-B-2}\).
+Keeping \(L\) fixed as \(T\to\infty\) leaves lower density at least
+\(2^{-B-2}\) for the required shifts on \([T,2T]\). Applying the
+result to \([T/2,T]\) gives at least \(2^{-B-3}\) on \([0,T]\).
+
+Finally, if \(K\subset D\) is any nonempty compact set with connected
+complement, approximate the \(F_r\in A(K)\) uniformly within \(\eps/2\)
+by polynomials using Appendix~\ref{app:planar}. Enclose \(K\) in one
+closed rectangle inside \(D\) and apply the polynomial result there
+with tolerance \(\eps/2\). Restriction to \(K\) proves \eqref{eq:joint},
+hence \eqref{eq:scalar}. The empty compact set imposes no conditions.
+\end{proof}
+
+\appendix
+\section{The number field input}\label{app:pole}
+
+For completeness we derive the pole used in Section~\ref{sec:large}.
+For a number field \(E\) with ring of integers \(O\), write
+\(N\mathfrak a=[O:\mathfrak a]\) for a nonzero integral ideal.
+We need only the Euler product
+\[
+ \zeta_E(s)=\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1},
+       \qquad \Re s>1 ,
+\]
+over nonzero prime ideals and its simple pole with positive residue at
+one. We give the lattice argument locally at that point. For general
+background on ideals and Dedekind zeta functions see~\cite{Neukirch}.
+
+
+\subsection{Ideals and lattices}
+
+Let \(n=[E:\Q]\) and \(E_\infty=\prod_v E_v\), taking all real places
+and one from each complex conjugate pair. Put \(d_v=1,2\), respectively,
+and use ordinary real coordinates in the complex planes. Then \(O\) is
+a full lattice. Indeed an integral primitive element is obtained by
+clearing denominators of an element separating the finitely many
+embeddings. Such an element exists since each coincidence cuts out a
+proper rational subspace. The powers up to degree \(n-1\) give a
+rational basis with invertible embedding matrix by the Vandermonde
+determinant. The order they span is a lattice, and \(O\) lies between
+it and its trace dual since traces of algebraic integers are integral.
+Every nonzero ideal contains a nonzero principal ideal, hence is a full
+lattice as well. Multiplication by \(x\ne0\) scales covolume by
+\(\abs{N_{E/\Q}x}=\prod_v|x_v|^{d_v}\). In particular this equals the
+norm of an integral principal ideal \((x)\).
+
+Ideals satisfy the ascending chain condition since \(O\) is free of
+finite rank over \(\Z\). Nonzero prime ideals are maximal since their
+quotients are finite domains. Every nonzero ideal contains a product
+of nonzero primes, allowing the empty product. A maximal
+counterexample \(I\) would admit \(x,y\notin I\), \(xy\in I\), and
+\((I+(x))(I+(y))\subseteq I\), contrary to maximality.
+
+For a nonzero prime \(P\), choose \(0\ne a\in P\) and a shortest product
+of primes inside \((a)\). A factor must equal \(P\), and the product of
+the other factors contains \(b\notin(a)\). Thus \(b/a\notin O\) lies
+in \(P^{-1}=\{t\in E:tP\subseteq O\}\). The ideal \(PP^{-1}\) contains
+\(P\) and must equal \(O\). Otherwise multiplication by \(b/a\) would
+preserve the lattice \(P\), making \(b/a\) integral by its characteristic
+polynomial. For any nonzero \(I\subseteq P\), the integral ideal
+\(IP^{-1}\) strictly contains \(I\) by the same argument. Iteration
+proves prime factorization, and primality and cancellation prove
+uniqueness.
+
+For an invertible ideal \(I\) write \(1=\sum x_j y_j\) with \(x_j\in I\)
+and \(y_j\in I^{-1}\). Some \(xy=x_jy_j\notin P\). Then \(I/IP\) is
+one-dimensional over \(O/P\), generated by \(x\), since \(x\notin IP\)
+and \((xy)z=x(yz)\) for \(z\in I\). Thus norms multiply by successive
+indices. There are at most \(n\) primes above each rational prime \(p\)
+by the Chinese remainder theorem applied to the \(n\)-dimensional
+space \(O/pO\). The product converges absolutely for \(\Re s>1\) and
+equals \(\sum_{\mathfrak a}(N\mathfrak a)^{-s}\) over nonzero integral
+ideals.
+
+A symmetric rectangular box of volume greater than \(2^n\) times the
+covolume of a lattice contains a nonzero lattice point. Indeed the box
+scaled by \(1/2\) contains two distinct points congruent modulo the
+lattice, by integrating its translate count over a fundamental region.
+Apply this to \(\mathfrak a\) with all half-lengths a sufficiently large
+constant times \((N\mathfrak a)^{1/n}\). It gives \(x\in\mathfrak a\),
+\(x\ne0\), with \(\abs{N_{E/\Q}x}\ll_E N\mathfrak a\). The integral ideal
+\((x)\mathfrak a^{-1}\) thus has bounded norm. An index \(m\)
+sublattice of \(O\) contains \(mO\), so only finitely many such ideals
+occur. This proves finiteness of the ideal classes, since every
+fractional ideal can be scaled into \(O\).
+
+Write \(H_0=\{y:\sum_v d_v y_v=0\}\). Under
+\(u\mapsto(\log|u_v|)_v\), the units give a discrete subgroup
+\(\Gamma_0\subset H_0\) with finite kernel of size \(w\), by finiteness
+of lattice points in bounded regions. Given \(y\in H_0\), apply the box
+argument to \(O\) with half-lengths \(B e^{y_v}\), using two coordinates
+at a complex place. The volume is constant in \(y\), so \(B\) may be
+chosen uniformly. We find \(0\ne x\in O\) with
+\(|x_v|e^{-y_v}\le\sqrt2 B\). The absolute norm is at least one, giving
+a uniform positive lower bound on these same quantities. The principal
+ideals \((x)\) have bounded norm. Divide by one fixed generator for
+each of the finitely many possibilities to see that \(y\) lies within
+bounded distance of \(\Gamma_0\). Hence the latter spans \(H_0\) and has
+a bounded measurable fundamental region \(P_0\) of positive volume.
+In dimension zero use volume one.
+
+\subsection{A Gaussian integral}
+
+Choose an integral ideal \(\mathfrak a\) in the inverse of a given ideal
+class \(\mathcal C\). For \(t_v>0\) put
+\[
+ \theta_{\mathfrak a}(t)
+ =\sum_{x\in\mathfrak a}\exp\left(-\pi\sum_v t_v^2|x_v|^2\right),
+ \qquad T=\prod_v t_v^{d_v}.
+\]
+Integrate \((\theta_{\mathfrak a}(t)-1)T^s\) over
+\(\log t=y+(\log T)\mathbf 1/n\), \(y\in P_0\), \(0<T<\infty\), with
+measure \(\prod_v\mathrm dt_v/t_v=c\dd y\dd T/T\), \(c>0\).
+Denote this integral by \(I_{\mathfrak a}(s)\).
+
+For \(\Re s>1\) group \(0\ne x\in\mathfrak a\) into unit orbits.
+Multiplication by a unit translates the logarithmic domain by its
+logarithm vector, preserving \(T\). Each orbit unfolds the integral
+over all positive \(t_v\), with multiplicity \(w\).
+The orbits correspond to the integral ideals
+\(\mathfrak b=(x)\mathfrak a^{-1}\) in \(\mathcal C\).
+Conversely \(\mathfrak a\mathfrak b\subseteq\mathfrak a\) is principal
+with generator determined up to a unit. Since
+\(\abs{N_{E/\Q}x}=(N\mathfrak a)(N\mathfrak b)\), separation of variables
+gives
+\begin{equation}\label{eq:theta}
+ I_{\mathfrak a}(s)=w(N\mathfrak a)^{-s}
+ \prod_v\left(\tfrac12\pi^{-d_v s/2}\Gamma(d_v s/2)\right)
+ \sum_{\mathfrak b\in\mathcal C}(N\mathfrak b)^{-s}.
+\end{equation}
+Here the sum is over integral representatives. The same calculation
+for the real exponent \(\Re s\) justifies absolute convergence.
+
+
+For the Euclidean dual lattice
+\(\mathfrak a^*=\{\xi:\xi\cdot x\in\Z\ \text{for all }x\in\mathfrak a\}\),
+Gaussian summation gives
+\[
+ \theta_{\mathfrak a}(t)
+ =\frac{1}{T\covol(\mathfrak a)}
+      \sum_{\xi\in\mathfrak a^*}
+        \exp\left(-\pi\sum_v t_v^{-2}|\xi_v|^2\right).
+\]
+Indeed periodize the Gaussian over \(\mathfrak a\). Tiling identifies
+each Fourier coefficient with the Euclidean Fourier transform divided
+by covolume. With kernel \(e(-ux)\), the transform of
+\(\exp(-\pi x^2)\) is \(\exp(-\pi u^2)\), by differentiation and
+integration by parts and the Gaussian integral at zero. Scaling in
+each real coordinate gives the factor \(T^{-1}\). Lattice point counts
+in balls of radius \(R\) are \(O((1+R)^n)\) by disjoint small balls.
+Thus the Fourier series converges absolutely and equals the continuous
+periodization by uniqueness of Fourier coefficients. Evaluation at zero
+gives the formula.
+
+As \(P_0\) is bounded, \(t_v\asymp T^{1/n}\). The shortest nonzero
+lattice length and Gaussian summability give
+\(\theta_{\mathfrak a}-1=O(e^{-c_1 T^{2/n}})\) for \(T\ge1\).
+For \(T\le1\) the dual formula gives
+\[
+ \theta_{\mathfrak a}-1
+ =\frac1{T\covol(\mathfrak a)}-1+O(T^{-1}e^{-c_2T^{-2/n}})
+\]
+with \(c_1,c_2>0\) uniform in \(y\).
+Consequently \(I_{\mathfrak a}(s)\) equals an entire function plus
+\[
+ c\,\operatorname{vol}(P_0)
+ \left(\frac1{\covol(\mathfrak a)(s-1)}-\frac1s\right).
+\]
+The factor multiplying the class sum in \eqref{eq:theta} is holomorphic
+and positive at one. Each class sum has a positive simple-pole residue,
+and their finite sum has the required pole.
+
+
+\section{Polynomial approximation on compact sets}\label{app:planar}
+
+We give the form of Mergelyan's theorem~\cite{Mergelyan} used here.
+Let \(K\subset\C\) be nonempty and compact with connected complement.
+Every \(F\in A(K)\) is a uniform limit on \(K\) of polynomials.
+
+\subsection{Functions holomorphic near the set}
+
+First suppose \(F\) is holomorphic on an open neighborhood of \(K\).
+Cover \(K\) by the closed squares of a sufficiently fine grid meeting
+\(K\), together with one surrounding layer, all in the neighborhood.
+Cauchy's formula on these squares, with internal edges canceled, gives
+a boundary integral representing \(F\) on \(K\), first off grid lines
+and then by continuity. Its Riemann sums converge uniformly there and
+are linear combinations of kernels \(1/(z-a)\), \(a\notin K\).
+For \(|a|\) large each kernel belongs to the uniform closure of
+polynomials by geometric expansion. The set of such \(a\) is relatively
+closed in \(\C\setminus K\) by continuity and relatively open by
+geometric expansion around any one of them, since the closure is an
+algebra. Connectedness proves the assertion in this case.
+
+\subsection{Localization near the boundary}
+
+Extend \(F\) continuously to the plane with compact support. One direct
+construction for a nonzero \(F\) uses a finite cover of \(K\) by disks
+centered on \(K\) in which the oscillation on \(K\) is less than
+\(\norm{F}_K/2\). Take nonnegative continuous tent weights supported
+in the closed disks with sum positive on \(K\). Multiply the weights by
+the respective center values and divide their sum of weighted values
+by the maximum of the weight sum and its positive minimum on \(K\).
+The resulting function has norm at most \(\norm{F}_K\) on the plane
+and error at most \(\norm{F}_K/2\) on \(K\). Repeat on the residual,
+keeping the disks inside one large disk and stopping for zero residual.
+The uniformly converging series gives the extension.
+
+Write \(\omega\) for its modulus of continuity. Smooth by convolution
+with a nonnegative radial smooth kernel of mass one supported on the
+disk of radius \(\delta\), dilated from a fixed kernel. The result
+\(F_\delta\) satisfies
+\[
+ \norm{F_\delta-F}_\infty\le\omega(\delta),\qquad
+ \norm{\bar\partial F_\delta}_\infty\ll\omega(\delta)/\delta,
+ \qquad \bar\partial=(\partial_x+i\partial_y)/2.
+\]
+The second estimate follows by subtracting the center value before
+differentiating the kernel. The mean value property gives
+\(F_\delta=F\) at interior points of distance \(>\delta\) from the
+complement. By Green's formula applied outside a shrinking circle
+about \(z\),
+\[
+ F_\delta(z)=\frac1\pi\int_{\C}
+       \frac{\bar\partial F_\delta(w)}{z-w}\dA(w).
+\]
+Split this integral over grid squares \(S\) of side \(\delta\), and
+call the pieces \(F_S\). Only finitely many are nonzero and each is
+uniformly \(O(\omega(\delta))\) since the integral of \(1/|z-w|\) over
+a square is \(O(\delta)\). Squares at distance \(>\delta\) from \(K\)
+already give functions holomorphic near \(K\).
+
+\subsection{Replacing the remaining pieces}
+
+For each remaining nonzero piece there is a point \(a\notin K\)
+within \(4\delta\) of the square center, by interior agreement.
+In the open connected unbounded complement join \(a\) to a point
+outside the disk of radius \(\delta\) about \(a\) by a polygonal
+path. Erase loops and stop at the first exit to obtain a simple arc
+from \(a\) to \(b\), with \(|a-b|=\delta\), within the closed disk.
+Put \(c_0=(a+b)/2\). Off the arc define
+\[
+ H(z)=\frac8{(a-b)^2}
+      \left(z-c_0-\sqrt{(z-a)(z-b)}\right)
+\]
+with the square root asymptotic to \(z-c_0\) at infinity. The two
+endpoint winding numbers agree for any closed path off the arc.
+Integration of half the logarithmic derivative therefore gives trivial
+monodromy, so the branch exists. This function is holomorphic near
+\(K\). On \(|z-c_0|\le10\delta\) off the arc we have \(H=O(1/\delta)\)
+by direct estimation. Outside that disk the expansion of
+\(\sqrt{(z-c_0)^2-(a-b)^2/4}\) gives
+\[
+ H(z)=\frac1{z-c_0}+O\left(\frac{\delta^2}{|z-c_0|^3}\right).
+\]
+
+Let \(A_S,B_S\) be the integrals over \(S\) of
+\(\bar\partial F_\delta(w)/\pi\) and
+\((w-c_0)\bar\partial F_\delta(w)/\pi\), respectively.
+They are \(O(\delta\omega(\delta))\) and \(O(\delta^2\omega(\delta))\).
+Replace \(F_S\) by \(A_S H+B_S H^2\). This matches the first two
+exterior coefficients about \(c_0\). On \(K\) the error is
+\(O(\omega(\delta))\) within \(10\delta\) of \(c_0\), and
+\[
+ O\left(\frac{\omega(\delta)\delta^3}{|z-c_0|^3}\right)
+\]
+farther out, by geometric expansion of the Cauchy kernel. The centers
+\(c_0\) are within \(5\delta\) of the respective square centers. Hence
+for fixed \(z\), at most \(O(j+1)\) of them satisfy
+\(j\delta\le|z-c_0|<(j+1)\delta\). Summing using
+\(\sum_{j\ge10}(j+1)/j^3<\infty\) gives uniform error
+\(O(\omega(\delta))\). The finite sum of the replacements and the far
+pieces is holomorphic near \(K\). Apply the first part of the argument
+and let \(\delta\downarrow0\).
+
+\section*{Finite checks}
+\phantomsection\addcontentsline{toc}{section}{Finite checks}
+The accompanying \texttt{verify.py} uses exact integer and rational
+arithmetic. It tests the quadratic residue formula \eqref{eq:inverse},
+the local factors in \eqref{eq:quad} and the lower sieve inequality
+\eqref{eq:sieve}. It also tests the quadratic relation in
+Section~\ref{sec:intro} and checks the cubic prime powers in
+Section~\ref{sec:selection}.
+
+For \eqref{eq:class} the script uses two finite models. One sums over
+pairs of fourth roots of unity at four successive steps. The other
+integrates a six-step density by taking constant coefficients of Laurent
+polynomials. It gives 1,682 inner products for fixed ordered lists and
+recovers the cross moment \(1/4\) when the order is dropped. Further
+tests check \eqref{eq:crossing} at rational exponents and solve
+\eqref{eq:correct} for two lists of rational nodes. The asymptotic
+estimates and the passage to vertical shifts are proved analytically.
+
+\section*{Author contributions and disclosure}
+\phantomsection\addcontentsline{toc}{section}{Author contributions and disclosure}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{Cassels}
+J.~W.~S. Cassels,
+\emph{Footnote to a note of Davenport and Heilbronn},
+J. London Math. Soc. \textbf{36} (1961), 177--184.
+
+\bibitem{Mergelyan}
+S.~N. Mergelyan,
+\emph{Uniform approximations to functions of a complex variable},
+Uspekhi Mat. Nauk \textbf{7} (1952), no.~2 (48), 31--122.
+
+\bibitem{Mine}
+M.~Mine,
+\href{https://arxiv.org/abs/2305.01262v3}{arXiv:2305.01262v3}
+[math.NT], \S1, especially the formulation of Gonek's conjecture and
+Theorem~1.4.
+
+\bibitem{Neukirch}
+J.~Neukirch, \emph{Algebraic Number Theory},
+translated by N.~Schappacher, Grundlehren der mathematischen
+Wissenschaften \textbf{322}, Springer, Berlin, 1999.
+\end{thebibliography}
+
+\end{document}

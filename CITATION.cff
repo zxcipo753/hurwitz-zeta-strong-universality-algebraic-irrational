@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite Qian Peng and Peiwei Wu when using this manuscript or its verification software."
+type: software
+title: "Strong universality of the Hurwitz zeta function for every algebraic irrational parameter"
+version: "1.0.0"
+date-released: "2026-12-28"
+authors:
+  - given-names: "Qian"
+    family-names: "Peng"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: "Peiwei"
+    family-names: "Wu"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+abstract: >-
+  Manuscript and exact finite checks for strong universality of the Hurwitz
+  zeta function for every fixed algebraic irrational parameter in (0, 1).
+  The Python program checks examples of polynomial divisibility, lower
+  sieve inequalities, ordered phase moments and interpolation.
+keywords:
+  - Hurwitz zeta function
+  - strong universality
+  - algebraic irrational parameters
+  - Lerch zeta function
+  - analytic number theory
