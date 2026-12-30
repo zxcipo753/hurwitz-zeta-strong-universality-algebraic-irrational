@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strong universality for algebraic irrational parameters, version 1.0.0.
+"""Strong universality for algebraic irrational parameters.
 
 Run with python3 -I -B verify.py. All arithmetic is exact. The tests concern
 finite identities, bounds and examples. The limiting assertions are analytic.
@@ -382,6 +382,159 @@ def ordered_types():
     return count, wrong
 
 
+def holder_margins():
+    """Rational samples including small exponent gaps and near-maximal c."""
+    tests = 0
+    for d, eta in product(range(2, 10), (F(1, 10000), F(1, 10), F(2, 3))):
+        c = F(99, 100) * eta / (2 * d)
+        nu = (2 * d * c + eta) / (2 * (1 + eta))
+        assert 2 * d * c < (1 + eta) * nu < eta
+        for high in (F(1, 100), F(1, 5), F(499, 1000)):
+            eps = c * (1 - high) / 2
+            rho = min((F(1, 2) - high) / 4, eps / (4 * (1 + c)))
+            for delta in (high / 2, high):
+                q = 1 - delta - 2 * rho
+                a = (delta - eps + c * q) / (1 - q)
+                assert F(1, 2) < q < 1 and a > 1
+                assert c * q - a * (1 - q) == -delta + eps
+                tests += 1
+    return tests
+
+
+def affine_rows():
+    """Use theta=sqrt(2)-1. Pairs below are coefficients of 1 and theta."""
+    tests = 0
+    rows = [(2, 0), (2, 1), (-2, 1), (-2, 3), (1, 0),
+            (F(-3, 2), F(5, 4)), (F(1, 2), F(1, 2))]
+    for D in (2, 6, 12, 30):
+        q = isqrt(2 * D * D) - D
+        assert (q + D) ** 2 < 2 * D**2 < (q + D + 1) ** 2
+        for A, B in (rows[:5] if D == 2 else rows):
+            m = F(D) / abs(A)
+            sign = 1 if A > 0 else -1
+            r = m * B + sign * q
+            assert m.denominator == r.denominator == 1
+            m, r = int(m), int(r)
+            start = int(sign < 0)
+            assert r >= start
+            # The deleted prefix consists exactly of these progression terms.
+            prefix = [sign * t for t in range(start, r) if (t - r) % m == 0]
+            actual = [sign * (m * n + r) for n in range(24)]
+            full = [sign * t for t in range(start, r + 24 * m) if (t - r) % m == 0]
+            assert full == prefix + actual
+            if A == 2 and D == 2:
+                # The exact bases of two tails differing by one initial term.
+                assert m == 1 and q == 0 and r == B
+                assert prefix == ([0] if B == 1 else [])
+                assert (sign * (full[0] - q), sign * D) == (0, 2)
+            for n, k in enumerate(actual):
+                # alpha = D*theta - q and u_k = sign*(k + alpha).
+                assert (m * (n + B), m * A) == (sign * (k - q), sign * D)
+                assert F(sign * k - r, m) == n
+                tests += 1
+    # The indicators of all, even, and odd indices span exactly two rows.
+    for k in range(48):
+        assert 1 == int(k % 2 == 0) + int(k % 2 == 1)
+    return tests
+
+
+def marked_gram():
+    """Check the adjoint formula with signs, two twists and rational nodes.
+
+    The two twists are 1/4 and 3/4. In each column factor out i**n,
+    leaving real factors 1 and (-1)**n. The conjugate column phase in
+    the correction cancels it. Solve both parts of a complex RHS.
+    """
+    tests = 0
+    for k in range(1, 6):
+        nodes = [n for n in range(-2*k-3, 2*k+4) if n]
+        rows = list(product((-1, 1), (0, 1), range(k)))
+        # Full rank is needed separately on both sides and both parities.
+        W = [
+            [int(n * sign > 0) * (-1 if n * freq % 2 else 1)
+             * F(abs(n), 2*k+4)**l for n in nodes]
+            for sign, freq, l in rows
+        ]
+        A = [[sum(x*y for x, y in zip(u, v)) for v in W] for u in W]
+        size = len(A)
+        H = [[F(i+1, i+3), F(1-i, i+2)] for i in range(size)]
+        aug = [a + b for a, b in zip(A, H)]
+        for i in range(size):
+            pivot = aug[i][i]
+            assert pivot > 0
+            aug[i] = [a / pivot for a in aug[i]]
+            for j in range(size):
+                if i != j:
+                    mult = aug[j][i]
+                    aug[j] = [a - mult*b for a, b in zip(aug[j], aug[i])]
+        for part in (0, 1):
+            correction = [-sum(x*u[size+part] for x, u in zip(col, aug))
+                          for col in zip(*W)]
+            for row, rhs in zip(W, H):
+                assert sum(a*b for a, b in zip(row, correction)) == -rhs[part]
+                tests += 1
+    return tests
+
+
+def signed_hits():
+    """Check the signed geometry for two distinct roots of one prime."""
+    roots = (47, 52)
+    p = 223
+    hits = 0
+    for g in roots:
+        assert p > 4 * block_start(g)
+        assert [n for n in range(-64, 65) if (n-g) % p == 0] == [g]
+        for t in range(-40, 41):
+            n = g + t * p
+            assert cubic(n) % p == 0
+            assert sum((n-h) % p == 0 for h in roots) == 1
+            if t > 0:
+                assert n >= p
+            hits += 1
+    return hits
+
+
+def paired_rotations():
+    """Two marked conjugate pairs, with arithmetic in the Gaussian rationals."""
+    def add(x, y):
+        return x[0] + y[0], x[1] + y[1]
+
+    def sub(x, y):
+        return x[0] - y[0], x[1] - y[1]
+
+    def conj(x):
+        return x[0], -x[1]
+
+    def mul(x, y):
+        return x[0]*y[0] - x[1]*y[1], x[0]*y[1] + x[1]*y[0]
+
+    def norm2(x):
+        return x[0]**2 + x[1]**2
+
+    roots = ((1, 0), (0, 1), (-1, 0), (0, -1))
+    plus, minus = (F(1, 7), F(-1, 3)), (F(-2, 5), F(1, 6))
+    regular = singular = cross = 0
+    for r, s in product(roots, repeat=2):
+        # W has rows (1,1) and (conj(r),conj(s)).
+        det = 4 - norm2(add(r, s))
+        assert det == norm2(sub(r, s))
+        cross += norm2(add(r, s))
+        if not det:
+            assert r == s
+            singular += 1
+            continue
+        # Solve the conjugated equations, then test the original ones.
+        rhs = sub(conj(minus), mul(conj(s), plus))
+        x = tuple(F(z, det) for z in mul(rhs, sub(r, s)))
+        y = sub(plus, x)
+        assert add(x, y) == plus
+        assert add(mul(r, conj(x)), mul(s, conj(y))) == minus
+        t = add(add(plus, mul(r, conj(minus))), x)
+        assert mul(r, conj(t)) == add(minus, mul(r, conj(add(plus, x))))
+        regular += 1
+    return regular, singular, F(cross, len(roots)**2)
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions must be enabled. Remove -O or -OO.")
@@ -403,7 +556,12 @@ def main():
             ordered_types,
             (1682, F(1, 4)),
         ),
-        ("Exponent comparisons", saving, 72),
+        ("Earlier exponent comparisons", saving, 72),
+        ("Incidence and Holder margins", holder_margins, 144),
+        ("Affine changes of index", affine_rows, 624),
+        ("Signed moment equations", marked_gram, 120),
+        ("Signed prime hits", signed_hits, 162),
+        ("Conjugate pairs and mean square cross term", paired_rotations, (12, 4, 2)),
         ("Interpolation weights", correction, 210),
     )
     for label, check, expected in cases:

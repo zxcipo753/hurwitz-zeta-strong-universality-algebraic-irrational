@@ -2,7 +2,7 @@
   "title": "Strong universality of the Hurwitz zeta function for every algebraic irrational parameter",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-28",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For every fixed real algebraic irrational α in (0, 1), vertical translates of the Hurwitz zeta function ζ(s, α) approximate every continuous function on a compact subset of the full strip 1/2 &lt; Re s &lt; 1 with connected complement, provided the function is holomorphic in the interior. The shifts have positive lower density, and the target may have zeros.</p><p>The proof gives joint approximation on residue classes with one common Lerch twist. The accompanying Python program checks finite arithmetic identities, conditional moments and interpolation.</p><p>Correspondence should be addressed to Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
+  "description": "<p>For every positive real algebraic irrational a, vertical translates of the Hurwitz zeta function approximate each continuous target, holomorphic in the interior, on any compact subset of 1/2 &lt; Re s &lt; 1 with connected complement. For every positive tolerance the shifts have positive density. The target may have zeros.</p><p>The paper treats distinct Lerch twists simultaneously at a and 1 − a for 0 &lt; a &lt; 1. A rank criterion characterizes joint strong universality for rational affine changes of one parameter and, field by field, for finite systems of real quadratic irrational parameters. These criteria also hold for shifts along any fixed arithmetic progression of positive step. In each interior vertical substrip, the number of simple preimages of any fixed complex value under one Lerch function is asymptotic to a positive constant times the height.</p><p>Correspondence should be addressed to Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
   "keywords": [
     "Hurwitz zeta function",
     "strong universality",
